@@ -3,6 +3,6 @@
     <settingConfig type="url" />
   </setting>
   <setting propertyKey="@Properties.token" title="@Strings.TokenTitle">
-    <settingConfig type="alphaNumeric" maxLength="64" />
+    <settingConfig type="alphaNumeric" maxLength="100" />
   </setting>
 </settings>
