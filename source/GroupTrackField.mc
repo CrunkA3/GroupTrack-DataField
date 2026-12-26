@@ -25,7 +25,11 @@ class GroupTrackField extends WatchUi.SimpleDataField {
             return "paused";
         }
 
-        if (info.currentLocation == null) {
+        if (
+            info.currentLocation == null ||
+            info.currentLocationAccuracy == null ||
+            info.currentLocationAccuracy <= 1
+        ) {
             return "GPS...";
         }
 
@@ -33,7 +37,7 @@ class GroupTrackField extends WatchUi.SimpleDataField {
         var token = Application.Properties.getValue("token");
         if (endpoint == "" || token == "") {
             return "setup";
-        }   
+        }
 
         var coordinates = info.currentLocation.toDegrees();
         var now = System.getTimer();
